@@ -270,7 +270,7 @@ body, html {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   padding: 0 16px;
-  margin-top: -28px;
+  margin-top: 10px;
 }
 
 .drawer-gallery img {
