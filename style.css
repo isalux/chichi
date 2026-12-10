@@ -277,8 +277,7 @@ body, html {
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
-scroll-padding-left: 14px;
-scroll-padding-right: 14px;
+
   -webkit-overflow-scrolling: touch;
 }
 
@@ -302,13 +301,23 @@ scroll-padding-right: 14px;
   cursor: zoom-out;
 }
 
+/* Garantiza que el margen derecho se respete incluso al llegar a la última foto */
+.drawer-gallery::after {
+  content: "";
+  flex: 0 0 14px;
+  height: 1px;
+}
+
 @media (min-width: 768px) {
   .drawer-gallery {
     height: 256px;
     padding: 16px 18px 6px;
   }
-}
 
+  .drawer-gallery::after {
+    flex-basis: 18px;
+  }
+}
 
 
 .drawer-content {
