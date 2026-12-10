@@ -277,6 +277,8 @@ body, html {
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
+scroll-padding-left: 14px;
+scroll-padding-right: 14px;
   -webkit-overflow-scrolling: touch;
 }
 
