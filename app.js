@@ -14,11 +14,13 @@ const map = L.map('map', {
   zoomControl: false
 });
 
-// Capa 1: OpenStreetMap oficial
+// Capa 1: OpenStreetMap completo + nitidez en pantallas móviles
 const streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   minZoom: 13,
-  maxZoom: 18
+  maxZoom: 19,
+  maxNativeZoom: 18,
+  detectRetina: true
 }).addTo(map);
 
 // Capa 2: Vista Satelital
