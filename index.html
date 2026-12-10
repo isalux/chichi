@@ -7,23 +7,28 @@
   <meta name="description" content="Explora los sitios históricos, culturales y sagrados de Santo Tomás Chichicastenango, Quiché, Guatemala." />
   <meta name="theme-color" content="#121824" />
 
-  <!-- Leaflet CSS (Motor de mapas gratuito) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <!-- Iconos Lucide -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Estilos propios -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <!-- Barra superior flotante -->
   <header class="top-bar">
-    <div class="brand">
-      <div class="brand-badge">CHICHI</div>
-      <div>
-        <h1>Guía de Chichicastenango</h1>
-        <p>Mapa Turístico Interactivo</p>
+    <div class="top-row">
+      <div class="brand">
+        <div class="brand-badge">CHICHI</div>
+        <div>
+          <h1>Guía de Chichicastenango</h1>
+          <p>Mapa Turístico Interactivo</p>
+        </div>
       </div>
+
+      <!-- Botón para abrir/cerrar la lista de lugares -->
+      <button id="btn-list" class="list-toggle-btn" aria-expanded="false" aria-controls="places-list-panel">
+        <i data-lucide="list"></i>
+        <span>Lugares</span>
+      </button>
     </div>
 
     <!-- Filtros por categoría -->
@@ -35,10 +40,26 @@
     </nav>
   </header>
 
+  <!-- Panel desplegable: Lista de Lugares Destacados -->
+  <section id="places-list-panel" class="list-panel hidden" aria-hidden="true">
+    <div class="list-panel-header">
+      <div>
+        <h2>Sitios Destacados</h2>
+        <p id="list-subtitle">Toca un lugar para ubicarlo en el mapa</p>
+      </div>
+      <button id="close-list" class="icon-close-btn" aria-label="Cerrar lista">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div id="places-list-items" class="list-items">
+      <!-- Se llena dinámicamente desde lugares.json -->
+    </div>
+  </section>
+
   <!-- Contenedor del Mapa -->
   <main id="map"></main>
 
-  <!-- Controles flotantes derechos (Vista Satélite, Centrar, GPS Opcional) -->
+  <!-- Controles flotantes derechos -->
   <div class="map-controls">
     <button id="btn-layer" class="control-btn" title="Cambiar entre mapa callejero y satélite" aria-label="Cambiar capa de mapa">
       <i data-lucide="layers"></i>
@@ -55,18 +76,16 @@
     </button>
   </div>
 
-  <!-- Aviso flotante de estado GPS -->
+  <!-- Aviso flotante -->
   <div id="toast" class="toast hidden" role="status"></div>
 
-  <!-- Panel de información del lugar (Bottom sheet en móvil / Sidebar en PC) -->
+  <!-- Ficha detallada del lugar -->
   <aside id="place-drawer" class="drawer hidden" aria-hidden="true">
     <button id="close-drawer" class="close-btn" aria-label="Cerrar ficha">
       <i data-lucide="x"></i>
     </button>
 
-    <div class="drawer-gallery" id="drawer-gallery">
-      <!-- Las imágenes se inyectan dinámicamente -->
-    </div>
+    <div class="drawer-gallery" id="drawer-gallery"></div>
 
     <div class="drawer-content">
       <span id="drawer-category" class="category-tag">Categoría</span>
@@ -102,13 +121,23 @@
           <i data-lucide="navigation"></i>
           Cómo llegar (Google Maps)
         </a>
+
+        <!-- Navegación secuencial entre lugares -->
+        <div class="nav-sequence">
+          <button id="btn-prev-place" class="seq-btn" type="button">
+            <i data-lucide="chevron-left"></i>
+            Anterior
+          </button>
+          <button id="btn-next-place" class="seq-btn" type="button">
+            Siguiente
+            <i data-lucide="chevron-right"></i>
+          </button>
+        </div>
       </div>
     </div>
   </aside>
 
-  <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <!-- Lógica de la guía -->
   <script src="app.js"></script>
 </body>
 </html>
