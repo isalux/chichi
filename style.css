@@ -265,14 +265,15 @@ body, html {
 }
 
 .drawer-gallery {
+  position: relative;
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
   box-sizing: border-box;
-  height: 272px; /* 52px arriba + 220px de foto en móvil */
-  padding: 52px 14px 4px;
+  height: 224px;
+  padding: 12px 14px 4px;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -301,8 +302,8 @@ body, html {
 
 @media (min-width: 768px) {
   .drawer-gallery {
-    height: 304px; /* 54px arriba + 250px de foto en PC */
-    padding: 54px 18px 6px;
+    height: 256px;
+    padding: 16px 18px 6px;
   }
 }
 
