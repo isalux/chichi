@@ -266,21 +266,45 @@ body, html {
 
 .drawer-gallery {
   display: flex;
-  gap: 8px;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  height: 220px; /* Altura fija del carrusel en móvil */
+  padding: 52px 14px 4px; /* Incluye el espacio superior para el botón cerrar */
+  box-sizing: content-box; /* Mantiene los 220px reales para las fotos */
   overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
-  padding: 0 16px;
-  margin-top: -10px;
 }
 
 .drawer-gallery img {
-  width: 100%;
-  min-width: 88%;
-  height: 200px;
+  height: 100%; /* Todas las fotos comparten exactamente la misma altura */
+  width: auto; /* Se adapta a su proporción real (vertical u horizontal) */
+  max-width: 100%; /* Evita que una foto horizontal gigante desborde todo el panel */
   object-fit: cover;
+  object-position: center 22%;
   border-radius: 14px;
+  flex-shrink: 0;
   scroll-snap-align: center;
   background: var(--bg-card);
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+.drawer-gallery img.full-view {
+  height: auto;
+  width: auto;
+  max-height: 420px;
+  max-width: 100%;
+  object-fit: contain;
+  cursor: zoom-out;
+}
+
+@media (min-width: 768px) {
+  .drawer-gallery {
+    height: 250px;
+    padding: 54px 18px 6px;
+  }
 }
 
 .drawer-content {
