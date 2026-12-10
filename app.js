@@ -1,48 +1,60 @@
 // Inicializar iconos
 lucide.createIcons();
 
-// Centro oficial del casco urbano de Santo Tomás Chichicastenango
-const CHICHI_CENTER = [14.9432, -91.1128];
+// Centro del casco urbano de Santo Tomás Chichicastenango
+const CHICHI_CENTER = [14.9426, -91.1116];
 const DEFAULT_ZOOM = 16;
 
-// 1. Inicializar mapa en modo exploración libre (sin pedir GPS al inicio)
+// 1. Inicializar mapa en modo exploración libre
 const map = L.map('map', {
   center: CHICHI_CENTER,
   zoom: DEFAULT_ZOOM,
+  minZoom: 13,
+  maxZoom: 18,
   zoomControl: false
 });
 
-// Capa 1: Mapa callejero oficial OpenStreetMap (100% gratuito, sin API Key)
+// Capa 1: OpenStreetMap oficial
 const streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-  maxZoom: 19
+  minZoom: 13,
+  maxZoom: 18
 }).addTo(map);
 
-// Capa 2: Vista Satelital Real (Esri World Imagery)
+// Capa 2: Vista Satelital
 const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
   attribution: 'Tiles &copy; Esri',
-  maxZoom: 19
+  minZoom: 13,
+  maxZoom: 18
 });
 
 let isSatellite = false;
 let lugaresData = [];
+let currentFilteredPlaces = [];
 let markersMap = {};
 let activeMarkerId = null;
+let currentCategory = 'todos';
 
 // Variables para GPS opcional
 let gpsWatchId = null;
 let userMarker = null;
+let userCoords = null;
 
 // Elementos del DOM
 const drawer = document.getElementById('place-drawer');
 const closeDrawerBtn = document.getElementById('close-drawer');
+const listPanel = document.getElementById('places-list-panel');
+const btnList = document.getElementById('btn-list');
+const closeListBtn = document.getElementById('close-list');
+const listItemsContainer = document.getElementById('places-list-items');
 const btnLayer = document.getElementById('btn-layer');
 const btnCenter = document.getElementById('btn-center');
 const btnGps = document.getElementById('btn-gps');
 const gpsLabel = document.getElementById('gps-label');
 const toastEl = document.getElementById('toast');
+const btnPrevPlace = document.getElementById('btn-prev-place');
+const btnNextPlace = document.getElementById('btn-next-place');
 
-// Función auxiliar para notificaciones breves
 function showToast(message) {
   toastEl.textContent = message;
   toastEl.classList.remove('hidden');
@@ -52,29 +64,53 @@ function showToast(message) {
   }, 3200);
 }
 
+// Calcular distancia en metros o km entre dos coordenadas (Fórmula de Haversine)
+function calculateDistance(lat1, lon1, lat2, lon2) {
+  const R = 6371e3; // metros
+  const p1 = (lat1 * Math.PI) / 180;
+  const p2 = (lat2 * Math.PI) / 180;
+  const dp = ((lat2 - lat1) * Math.PI) / 180;
+  const dl = ((lon2 - lon1) * Math.PI) / 180;
+
+  const a = Math.sin(dp / 2) * Math.sin(dp / 2) +
+            Math.cos(p1) * Math.cos(p2) *
+            Math.sin(dl / 2) * Math.sin(dl / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  const meters = Math.round(R * c);
+
+  return meters < 1000 ? `${meters} m` : `${(meters / 1000).toFixed(1)} km`;
+}
+
 // 2. Cargar datos desde lugares.json
 async function loadPlaces() {
   try {
-    const response = await fetch('lugares.json');
+    const response = await fetch('lugares.json?v=' + Date.now());
     lugaresData = await response.json();
-    renderMarkers('todos');
+    applyFilter('todos');
   } catch (error) {
     console.error('Error cargando lugares.json:', error);
     showToast('No se pudieron cargar los puntos turísticos.');
   }
 }
 
-// 3. Renderizar marcadores en el mapa
-function renderMarkers(categoryFilter) {
-  // Limpiar marcadores actuales
-  Object.values(markersMap).forEach(marker => map.removeLayer(marker));
-  markersMap = {};
-
-  const filtered = categoryFilter === 'todos'
+// 3. Filtrar y actualizar tanto marcadores como la lista desplegable
+function applyFilter(categoryFilter) {
+  currentCategory = categoryFilter;
+  currentFilteredPlaces = categoryFilter === 'todos'
     ? lugaresData
     : lugaresData.filter(lugar => lugar.categoria === categoryFilter);
 
-  filtered.forEach(lugar => {
+  renderMarkers(currentFilteredPlaces);
+  renderPlacesList(currentFilteredPlaces);
+}
+
+function renderMarkers(places) {
+  Object.values(markersMap).forEach(marker => map.removeLayer(marker));
+  markersMap = {};
+
+  places.forEach(lugar => {
+    if (typeof lugar.lat !== 'number' || typeof lugar.lng !== 'number') return;
+
     const icon = L.divIcon({
       className: 'custom-div-icon',
       html: `<div class="custom-pin ${activeMarkerId === lugar.id ? 'selected' : ''}" id="pin-${lugar.id}">
@@ -90,9 +126,67 @@ function renderMarkers(categoryFilter) {
   });
 }
 
+// Renderizar tarjetas dentro del panel "Lugares"
+function renderPlacesList(places) {
+  listItemsContainer.innerHTML = '';
+
+  places.forEach(lugar => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `list-card ${activeMarkerId === lugar.id ? 'active' : ''}`;
+
+    const distanceHtml = userCoords
+      ? `<span class="distance-badge">${calculateDistance(userCoords[0], userCoords[1], lugar.lat, lugar.lng)}</span>`
+      : '';
+
+    card.innerHTML = `
+      <div class="list-card-num">${lugar.numero}</div>
+      <div class="list-card-info">
+        <h3>${lugar.nombre}</h3>
+        <p>${lugar.subtitulo}</p>
+      </div>
+      <div class="list-card-meta">
+        ${distanceHtml}
+        <i data-lucide="chevron-right" style="width:16px;height:16px;color:#9aa5b8;"></i>
+      </div>
+    `;
+
+    card.addEventListener('click', () => {
+      toggleListPanel(false);
+      openPlaceDrawer(lugar);
+    });
+
+    listItemsContainer.appendChild(card);
+  });
+
+  lucide.createIcons();
+}
+
+// Abrir / cerrar panel de lista
+function toggleListPanel(forceState) {
+  const isHidden = listPanel.classList.contains('hidden');
+  const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
+
+  if (shouldOpen) {
+    // Si la ficha de detalle estaba abierta en móvil, la cerramos para no encimar paneles
+    drawer.classList.add('hidden');
+    listPanel.classList.remove('hidden');
+    listPanel.setAttribute('aria-hidden', 'false');
+    btnList.classList.add('active');
+    btnList.setAttribute('aria-expanded', 'true');
+  } else {
+    listPanel.classList.add('hidden');
+    listPanel.setAttribute('aria-hidden', 'true');
+    btnList.classList.remove('active');
+    btnList.setAttribute('aria-expanded', 'false');
+  }
+}
+
+btnList.addEventListener('click', () => toggleListPanel());
+closeListBtn.addEventListener('click', () => toggleListPanel(false));
+
 // 4. Abrir ficha con fotos e información del lugar
 function openPlaceDrawer(lugar) {
-  // Resaltar pin seleccionado
   if (activeMarkerId) {
     const prevPin = document.getElementById(`pin-${activeMarkerId}`);
     if (prevPin) prevPin.classList.remove('selected');
@@ -101,10 +195,10 @@ function openPlaceDrawer(lugar) {
   const currentPin = document.getElementById(`pin-${lugar.id}`);
   if (currentPin) currentPin.classList.add('selected');
 
-  // Centrar suavemente el mapa en el punto
+  renderPlacesList(currentFilteredPlaces);
+
   map.flyTo([lugar.lat, lugar.lng], 17, { duration: 0.7 });
 
-  // Llenar información
   document.getElementById('drawer-category').textContent = lugar.categoriaNombre;
   document.getElementById('drawer-title').textContent = `${lugar.numero}. ${lugar.nombre}`;
   document.getElementById('drawer-subtitle').textContent = lugar.subtitulo;
@@ -113,7 +207,6 @@ function openPlaceDrawer(lugar) {
   document.getElementById('drawer-description').textContent = lugar.descripcion;
   document.getElementById('drawer-tip').textContent = lugar.consejo;
 
-  // Galería de fotos
   const gallery = document.getElementById('drawer-gallery');
   gallery.innerHTML = '';
   lugar.fotos.forEach(fotoUrl => {
@@ -124,7 +217,6 @@ function openPlaceDrawer(lugar) {
     gallery.appendChild(img);
   });
 
-  // Enlace directo a ruta en Google Maps
   const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lugar.lat},${lugar.lng}&travelmode=walking`;
   document.getElementById('btn-directions').href = mapsUrl;
 
@@ -132,7 +224,17 @@ function openPlaceDrawer(lugar) {
   drawer.setAttribute('aria-hidden', 'false');
 }
 
-// Cerrar ficha
+// Navegar al lugar anterior o siguiente
+function navigateSequential(direction) {
+  if (!currentFilteredPlaces.length) return;
+  const currentIndex = currentFilteredPlaces.findIndex(p => p.id === activeMarkerId);
+  const nextIndex = (currentIndex + direction + currentFilteredPlaces.length) % currentFilteredPlaces.length;
+  openPlaceDrawer(currentFilteredPlaces[nextIndex]);
+}
+
+btnPrevPlace.addEventListener('click', () => navigateSequential(-1));
+btnNextPlace.addEventListener('click', () => navigateSequential(1));
+
 closeDrawerBtn.addEventListener('click', () => {
   drawer.classList.add('hidden');
   drawer.setAttribute('aria-hidden', 'true');
@@ -140,6 +242,7 @@ closeDrawerBtn.addEventListener('click', () => {
     const prevPin = document.getElementById(`pin-${activeMarkerId}`);
     if (prevPin) prevPin.classList.remove('selected');
     activeMarkerId = null;
+    renderPlacesList(currentFilteredPlaces);
   }
 });
 
@@ -148,11 +251,11 @@ document.querySelectorAll('.filter-pill').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    renderMarkers(btn.dataset.category);
+    applyFilter(btn.dataset.category);
   });
 });
 
-// 6. Alternar entre mapa callejero y vista satélite
+// 6. Alternar mapa callejero / satélite
 btnLayer.addEventListener('click', () => {
   isSatellite = !isSatellite;
   if (isSatellite) {
@@ -166,23 +269,24 @@ btnLayer.addEventListener('click', () => {
   }
 });
 
-// 7. Volver al centro de Chichicastenango
+// 7. Centrar en casco urbano
 btnCenter.addEventListener('click', () => {
   map.flyTo(CHICHI_CENTER, DEFAULT_ZOOM, { duration: 0.8 });
 });
 
-// 8. Radar GPS Opcional (activar / desactivar a voluntad)
+// 8. Radar GPS Opcional
 btnGps.addEventListener('click', () => {
   if (gpsWatchId !== null) {
-    // Apagar seguimiento GPS
     navigator.geolocation.clearWatch(gpsWatchId);
     gpsWatchId = null;
+    userCoords = null;
     if (userMarker) {
       map.removeLayer(userMarker);
       userMarker = null;
     }
     btnGps.classList.remove('active');
     gpsLabel.textContent = 'Mi ubicación';
+    renderPlacesList(currentFilteredPlaces);
     showToast('Ubicación GPS desactivada (modo exploración)');
     return;
   }
@@ -201,7 +305,7 @@ btnGps.addEventListener('click', () => {
   gpsWatchId = navigator.geolocation.watchPosition(
     (position) => {
       const { latitude, longitude } = position.coords;
-      const userLatLng = [latitude, longitude];
+      userCoords = [latitude, longitude];
 
       if (!userMarker) {
         const userIcon = L.divIcon({
@@ -210,21 +314,22 @@ btnGps.addEventListener('click', () => {
           iconSize: [18, 18],
           iconAnchor: [9, 9]
         });
-        userMarker = L.marker(userLatLng, { icon: userIcon }).addTo(map);
+        userMarker = L.marker(userCoords, { icon: userIcon }).addTo(map);
         userMarker.bindPopup('Estás aquí');
       } else {
-        userMarker.setLatLng(userLatLng);
+        userMarker.setLatLng(userCoords);
       }
 
       gpsLabel.textContent = 'GPS Activo';
+      renderPlacesList(currentFilteredPlaces);
 
       if (firstFix) {
-        map.flyTo(userLatLng, 17);
+        map.flyTo(userCoords, 17);
         showToast('Ubicación encontrada');
         firstFix = false;
       }
     },
-    (err) => {
+    () => {
       btnGps.classList.remove('active');
       gpsLabel.textContent = 'Mi ubicación';
       gpsWatchId = null;
@@ -234,5 +339,4 @@ btnGps.addEventListener('click', () => {
   );
 });
 
-// Iniciar aplicación
 loadPlaces();
