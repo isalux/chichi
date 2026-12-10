@@ -280,7 +280,11 @@ body, html {
   -webkit-overflow-scrolling: touch;
 }
 
-
+.drawer-gallery::after {
+  content: "";
+  flex: 0 0 4px; /* 14px de margen - 10px de gap */
+  height: 1px;
+}
 .drawer-gallery img {
   height: 100%;
   width: auto;
