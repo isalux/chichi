@@ -14,13 +14,12 @@ const map = L.map('map', {
   zoomControl: false
 });
 
-// Capa 1: OpenStreetMap completo + nitidez en pantallas móviles
-const streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+// Capa 1: CARTO Voyager con soporte nativo Retina ({r} = @2x en móvil, 1x en PC)
+const streetLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+  subdomains: 'abcd',
   minZoom: 13,
-  maxZoom: 19,
-  maxNativeZoom: 18,
-  detectRetina: true
+  maxZoom: 20
 }).addTo(map);
 
 // Capa 2: Vista Satelital
