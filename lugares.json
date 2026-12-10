@@ -102,5 +102,22 @@
     "fotos": [
       "https://placehold.co/800x500/1a2234/e6bd55?text=Cerro+Pascual+Abaj"
     ]
+  },
+  {
+    "id": "cementerio-general",
+    "numero": 7,
+    "nombre": "Cementerio General",
+    "categoria": "patrimonio",
+    "categoriaNombre": "Patrimonio e Historia",
+    "subtitulo": "Sector poniente del casco urbano",
+    "lat": 14.9438495130837,
+    "lng": -91.11457775607367,
+    "horario": "07:00 – 17:00 hrs",
+    "imperdible": "Panteones coloridos, capillas y arquitectura funeraria tradicional",
+    "descripcion": "Conocido por el colorido de sus nichos, mausoleos y cruces pintadas en tonos vivos (como blanco, turquesa, verde, amarillo y rosa), el Cementerio General refleja la visión simbólica y el respeto hacia los ancestros en Chichicastenango.",
+    "consejo": "Camina con calma entre los pasillos, mantén un trato respetuoso si hay familias visitando a sus seres queridos y pide permiso antes de retratar de cerca a personas.",
+    "fotos": [
+      "https://placehold.co/800x500/1a2234/e6bd55?text=Cementerio+General+Chichicastenango"
+    ]
   }
 ]
