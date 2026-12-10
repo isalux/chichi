@@ -282,7 +282,7 @@ body, html {
 
 /* Compensa el gap de 10px en móvil para lograr 14px reales al final de la última foto */
 .drawer-gallery::after {
-  content: "";
+/*  content: "";*/
   flex: 0 0 0px;
   height: 1px;
 }
