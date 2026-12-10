@@ -275,14 +275,18 @@ body, html {
 
 .drawer-gallery img {
   width: 100%;
-  min-width: 88%;
-  height: 200px;
+  height: 240px;               /* Un poco más de aire vertical (antes ~190-200px) */
   object-fit: cover;
+  object-position: center 20%; /* Prioriza la parte superior sin pegar del todo al borde */
   border-radius: 14px;
   scroll-snap-align: center;
   background: var(--bg-card);
 }
-
+@media (min-width: 768px) {
+  .drawer-gallery img {
+    height: 270px;
+  }
+}
 .drawer-content {
   padding: 18px 20px 26px;
 }
