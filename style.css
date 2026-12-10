@@ -247,10 +247,10 @@ body, html {
 }
 
 .close-btn {
-  position: sticky;
+  position: absolute;
   top: 12px;
-  float: right;
-  margin: 12px 12px 0 0;
+  right: 12px;
+  margin: 0;
   z-index: 10;
   width: 36px;
   height: 36px;
