@@ -13,8 +13,9 @@
     "descripcion": "Construida alrededor de 1540 sobre un antiguo altar maya, es el epicentro del sincretismo religioso de Chichicastenango. En sus escalinatas exteriores los guías espirituales (Ajq'ijab') realizan ceremonias con pom y copal, mientras en el interior las cofradías mantienen encendidas cientos de velas.",
     "consejo": "Por respeto a la tradición local, evita tomar fotografías dentro del templo y sube por los costados laterales de las gradas principales.",
     "fotos": [
-      "https://placehold.co/800x500/1a2234/e6bd55?text=Iglesia+de+Santo+Tomas",
-      "https://placehold.co/800x500/121824/e0e0e0?text=Escalinatas+Ceremoniales"
+      "img/iglesia1.jpg",
+      "img/iglesia2.jpg",
+      "img/iglesia3.jpg"
     ]
   },
   {
@@ -31,7 +32,8 @@
     "descripcion": "Situada justo frente a la Iglesia de Santo Tomás al otro lado de la plaza, esta capilla blanca de arquitectura colonial ofrece uno de los mejores miradores elevados para observar el movimiento de colores y textiles durante los días de plaza.",
     "consejo": "Sube a media mañana (alrededor de las 10:30 hrs) para fotografiar la plaza llena de toldos desde lo alto.",
     "fotos": [
-      "https://placehold.co/800x500/1a2234/e6bd55?text=Capilla+del+Calvario"
+      "img/calvario1.jpg",
+      "img/calvario2.jpg"
     ]
   },
   {
@@ -48,7 +50,8 @@
     "descripcion": "Espacio dedicado a las expresiones artísticas, presentaciones de marimba, danzas tradicionales y eventos comunitarios de Santo Tomás Chichicastenango, ubicado a pocos pasos del conjunto histórico central.",
     "consejo": "Pregunta en recepción si hay ensayos de marimba o exposiciones locales durante tu visita.",
     "fotos": [
-      "https://placehold.co/800x500/1a2234/e6bd55?text=Teatro+Municipal+Chichicastenango"
+      "img/teatro1.jpg",
+      "img/teatro2.jpg"
     ]
   },
   {
@@ -65,8 +68,9 @@
     "descripcion": "Uno de los mercados indígenas más grandes y vibrantes de Mesoamérica. Comerciantes de toda la región llegan los jueves y domingos para ofrecer huipiles tejidos a mano, máscaras ceremoniales de madera, cerámica, flores y comida tradicional.",
     "consejo": "Lleva efectivo en billetes pequeños (Quetzales) y disfruta del comercio con respeto valorando el trabajo artesanal.",
     "fotos": [
-      "https://placehold.co/800x500/1a2234/e6bd55?text=Mercado+de+Chichicastenango",
-      "https://placehold.co/800x500/121824/e0e0e0?text=Textiles+y+Artesanias"
+      "img/mercado1.jpg",
+      "img/mercado2.jpg",
+      "img/mercado3.jpg"
     ]
   },
   {
@@ -83,7 +87,8 @@
     "descripcion": "Emblemático arco que marca el ingreso sur al casco urbano de Chichicastenango. Su nombre honra a la deidad maya K'iche' Q'uq'umatz (Serpiente Emplumada) mencionada en el Popol Vuh, libro sagrado cuya transcripción fue hallada en este municipio.",
     "consejo": "Es un excelente punto de referencia para orientarte al caminar por la 5a. Avenida hacia el centro.",
     "fotos": [
-      "https://placehold.co/800x500/1a2234/e6bd55?text=Arco+de+Gucumatz"
+      "img/arco1.jpg",
+      "img/arco2.jpg"
     ]
   },
   {
@@ -100,7 +105,9 @@
     "descripcion": "Santuario sagrado maya situado en la cima de una colina rodeada de pinos. Aquí se encuentra una antigua escultura de piedra donde familias y sacerdotes mayas realizan ceremonias de agradecimiento, peticiones de cosecha y salud con fuego sagrado, flores y copal.",
     "consejo": "Usa calzado cómodo para subir el sendero y mantén silencio respetuoso si encuentras una ceremonia en curso.",
     "fotos": [
-      "https://placehold.co/800x500/1a2234/e6bd55?text=Cerro+Pascual+Abaj"
+      "img/pascual1.jpg",
+      "img/pascual2.jpg",
+      "img/pascual3.jpg"
     ]
   },
   {
@@ -117,7 +124,9 @@
     "descripcion": "Conocido por el colorido de sus nichos, mausoleos y cruces pintadas en tonos vivos (como blanco, turquesa, verde, amarillo y rosa), el Cementerio General refleja la visión simbólica y el respeto hacia los ancestros en Chichicastenango.",
     "consejo": "Camina con calma entre los pasillos, mantén un trato respetuoso si hay familias visitando a sus seres queridos y pide permiso antes de retratar de cerca a personas.",
     "fotos": [
-      "https://placehold.co/800x500/1a2234/e6bd55?text=Cementerio+General+Chichicastenango"
+      "img/cementerio1.jpg",
+      "img/cementerio2.jpg",
+      "img/cementerio3.jpg"
     ]
   }
 ]
