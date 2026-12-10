@@ -15,10 +15,10 @@ const map = L.map('map', {
 });
 
 // Capa 1: OpenStreetMap oficial
-// Capa 1: Mapa callejero limpio y moderno (CartoDB Voyager)
-const streetLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; OpenStreetMap &copy; CARTO',
-  maxZoom: 20
+const streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  minZoom: 13,
+  maxZoom: 18
 }).addTo(map);
 
 // Capa 2: Vista Satelital
