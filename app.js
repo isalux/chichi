@@ -15,10 +15,13 @@ const map = L.map('map', {
 });
 
 // Capa 1: OpenStreetMap oficial
-const streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+// Capa 1: Vista de calles optimizada para pantallas Retina/móviles
+const streetLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Tiles &copy; Esri',
   minZoom: 13,
-  maxZoom: 18
+  maxZoom: 19,
+  maxNativeZoom: 18,
+  detectRetina: true
 }).addTo(map);
 
 // Capa 2: Vista Satelital
