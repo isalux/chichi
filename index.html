@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Guía Turística Interactiva | Santo Tomás Chichicastenango</title>
+  <meta name="description" content="Explora los sitios históricos, culturales y sagrados de Santo Tomás Chichicastenango, Quiché, Guatemala." />
+  <meta name="theme-color" content="#121824" />
+
+  <!-- Leaflet CSS (Motor de mapas gratuito) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <!-- Iconos Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Barra superior flotante -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-badge">CHICHI</div>
+      <div>
+        <h1>Guía de Chichicastenango</h1>
+        <p>Mapa Turístico Interactivo</p>
+      </div>
+    </div>
+
+    <!-- Filtros por categoría -->
+    <nav class="filters" id="category-filters" aria-label="Filtrar lugares">
+      <button class="filter-pill active" data-category="todos">Todos (6)</button>
+      <button class="filter-pill" data-category="patrimonio">Patrimonio</button>
+      <button class="filter-pill" data-category="cultura">Cultura y Mercado</button>
+      <button class="filter-pill" data-category="sagrado">Sitio Sagrado</button>
+    </nav>
+  </header>
+
+  <!-- Contenedor del Mapa -->
+  <main id="map"></main>
+
+  <!-- Controles flotantes derechos (Vista Satélite, Centrar, GPS Opcional) -->
+  <div class="map-controls">
+    <button id="btn-layer" class="control-btn" title="Cambiar entre mapa callejero y satélite" aria-label="Cambiar capa de mapa">
+      <i data-lucide="layers"></i>
+      <span>Satélite</span>
+    </button>
+
+    <button id="btn-center" class="control-btn" title="Centrar en el casco urbano" aria-label="Centrar mapa">
+      <i data-lucide="compass"></i>
+    </button>
+
+    <button id="btn-gps" class="control-btn gps-btn" title="Activar o desactivar mi ubicación GPS" aria-label="Mi ubicación">
+      <i data-lucide="locate"></i>
+      <span id="gps-label">Mi ubicación</span>
+    </button>
+  </div>
+
+  <!-- Aviso flotante de estado GPS -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <!-- Panel de información del lugar (Bottom sheet en móvil / Sidebar en PC) -->
+  <aside id="place-drawer" class="drawer hidden" aria-hidden="true">
+    <button id="close-drawer" class="close-btn" aria-label="Cerrar ficha">
+      <i data-lucide="x"></i>
+    </button>
+
+    <div class="drawer-gallery" id="drawer-gallery">
+      <!-- Las imágenes se inyectan dinámicamente -->
+    </div>
+
+    <div class="drawer-content">
+      <span id="drawer-category" class="category-tag">Categoría</span>
+      <h2 id="drawer-title">Nombre del lugar</h2>
+      <p id="drawer-subtitle" class="subtitle">Referencia de ubicación</p>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <i data-lucide="clock"></i>
+          <div>
+            <strong>Horario sugerido</strong>
+            <span id="drawer-hours">--</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <i data-lucide="sparkles"></i>
+          <div>
+            <strong>Imperdible</strong>
+            <span id="drawer-highlight">--</span>
+          </div>
+        </div>
+      </div>
+
+      <p id="drawer-description" class="description"></p>
+
+      <div class="tip-box">
+        <i data-lucide="info"></i>
+        <p id="drawer-tip"></p>
+      </div>
+
+      <div class="drawer-actions">
+        <a id="btn-directions" href="#" target="_blank" rel="noopener noreferrer" class="primary-action">
+          <i data-lucide="navigation"></i>
+          Cómo llegar (Google Maps)
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <!-- Lógica de la guía -->
+  <script src="app.js"></script>
+</body>
+</html>

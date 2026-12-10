@@ -1,0 +1,106 @@
+[
+  {
+    "id": "iglesia-santo-tomas",
+    "numero": 1,
+    "nombre": "Iglesia de Santo Tomás",
+    "categoria": "patrimonio",
+    "categoriaNombre": "Patrimonio e Historia",
+    "subtitulo": "Frente a la Plaza Central, 5a. Avenida",
+    "lat": 14.94366,
+    "lng": -91.11114,
+    "horario": "07:00 – 18:00 hrs",
+    "imperdible": "Sus 18 gradas ceremoniales con incienso y copal",
+    "descripcion": "Construida alrededor de 1540 sobre un antiguo altar maya, es el epicentro del sincretismo religioso de Chichicastenango. En sus escalinatas exteriores los guías espirituales (Ajq'ijab') realizan ceremonias con pom y copal, mientras en el interior las cofradías mantienen encendidas cientos de velas.",
+    "consejo": "Por respeto a la tradición local, evita tomar fotografías dentro del templo y sube por los costados laterales de las gradas principales.",
+    "fotos": [
+      "https://placehold.co/800x500/1a2234/e6bd55?text=Iglesia+de+Santo+Tomas",
+      "https://placehold.co/800x500/121824/e0e0e0?text=Escalinatas+Ceremoniales"
+    ]
+  },
+  {
+    "id": "capilla-calvario",
+    "numero": 2,
+    "nombre": "Capilla del Calvario",
+    "categoria": "patrimonio",
+    "categoriaNombre": "Patrimonio e Historia",
+    "subtitulo": "Extremo oeste de la Plaza Central",
+    "lat": 14.94408,
+    "lng": -91.11216,
+    "horario": "08:00 – 17:00 hrs",
+    "imperdible": "Vista panorámica del mercado desde sus gradas",
+    "descripcion": "Situada justo frente a la Iglesia de Santo Tomás al otro lado de la plaza, esta capilla blanca de arquitectura colonial ofrece uno de los mejores miradores elevados para observar el movimiento de colores y textiles durante los días de plaza.",
+    "consejo": "Sube a media mañana (alrededor de las 10:30 hrs) para fotografiar la plaza llena de toldos desde lo alto.",
+    "fotos": [
+      "https://placehold.co/800x500/1a2234/e6bd55?text=Capilla+del+Calvario"
+    ]
+  },
+  {
+    "id": "teatro-municipal",
+    "numero": 3,
+    "nombre": "Teatro Municipal",
+    "categoria": "cultura",
+    "categoriaNombre": "Cultura y Mercado",
+    "subtitulo": "Costado norte del Parque Central",
+    "lat": 14.94442,
+    "lng": -91.11125,
+    "horario": "08:00 – 17:00 hrs",
+    "imperdible": "Arquitectura cívica y actividades culturales",
+    "descripcion": "Espacio dedicado a las expresiones artísticas, presentaciones de marimba, danzas tradicionales y eventos comunitarios de Santo Tomás Chichicastenango, ubicado a pocos pasos del conjunto histórico central.",
+    "consejo": "Pregunta en recepción si hay ensayos de marimba o exposiciones locales durante tu visita.",
+    "fotos": [
+      "https://placehold.co/800x500/1a2234/e6bd55?text=Teatro+Municipal+Chichicastenango"
+    ]
+  },
+  {
+    "id": "mercado-municipal",
+    "numero": 4,
+    "nombre": "Mercado Municipal y Plaza",
+    "categoria": "cultura",
+    "categoriaNombre": "Cultura y Mercado",
+    "subtitulo": "Plaza Central y calles aledañas",
+    "lat": 14.94385,
+    "lng": -91.11165,
+    "horario": "Jueves y Domingos (07:00 – 16:00)",
+    "imperdible": "Textiles bordados, máscaras de baile y gastronomía típica",
+    "descripcion": "Uno de los mercados indígenas más grandes y vibrantes de Mesoamérica. Comerciantes de toda la región llegan los jueves y domingos para ofrecer huipiles tejidos a mano, máscaras ceremoniales de madera, cerámica, flores y comida tradicional.",
+    "consejo": "Lleva efectivo en billetes pequeños (Quetzales) y disfruta del comercio con respeto valorando el trabajo artesanal.",
+    "fotos": [
+      "https://placehold.co/800x500/1a2234/e6bd55?text=Mercado+de+Chichicastenango",
+      "https://placehold.co/800x500/121824/e0e0e0?text=Textiles+y+Artesanias"
+    ]
+  },
+  {
+    "id": "arco-gucumatz",
+    "numero": 5,
+    "nombre": "Arco de Gucumatz",
+    "categoria": "patrimonio",
+    "categoriaNombre": "Patrimonio e Historia",
+    "subtitulo": "5a. Avenida Sur, ingreso hacia Los Encuentros",
+    "lat": 14.94162,
+    "lng": -91.11163,
+    "horario": "Abierto las 24 horas",
+    "imperdible": "Puente peatonal histórico y fachada emblemática",
+    "descripcion": "Emblemático arco que marca el ingreso sur al casco urbano de Chichicastenango. Su nombre honra a la deidad maya K'iche' Q'uq'umatz (Serpiente Emplumada) mencionada en el Popol Vuh, libro sagrado cuya transcripción fue hallada en este municipio.",
+    "consejo": "Es un excelente punto de referencia para orientarte al caminar por la 5a. Avenida hacia el centro.",
+    "fotos": [
+      "https://placehold.co/800x500/1a2234/e6bd55?text=Arco+de+Gucumatz"
+    ]
+  },
+  {
+    "id": "cerro-pascual-abaj",
+    "numero": 6,
+    "nombre": "Cerro Pascual Abaj",
+    "categoria": "sagrado",
+    "categoriaNombre": "Sitio Sagrado",
+    "subtitulo": "Al suroeste del casco urbano (15-20 min caminando)",
+    "lat": 14.93985,
+    "lng": -91.11685,
+    "horario": "07:00 – 16:30 hrs",
+    "imperdible": "Altar ancestral maya en la cima del bosque",
+    "descripcion": "Santuario sagrado maya situado en la cima de una colina rodeada de pinos. Aquí se encuentra una antigua escultura de piedra donde familias y sacerdotes mayas realizan ceremonias de agradecimiento, peticiones de cosecha y salud con fuego sagrado, flores y copal.",
+    "consejo": "Usa calzado cómodo para subir el sendero y mantén silencio respetuoso si encuentras una ceremonia en curso.",
+    "fotos": [
+      "https://placehold.co/800x500/1a2234/e6bd55?text=Cerro+Pascual+Abaj"
+    ]
+  }
+]
