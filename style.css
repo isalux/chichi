@@ -273,12 +273,11 @@ body, html {
   flex-shrink: 0;
   box-sizing: border-box;
   height: 224px;
-  padding: 12px 14px 4px;
+  padding: 12px 0 4px 14px;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
-
 }
 
 
@@ -306,10 +305,13 @@ body, html {
 @media (min-width: 768px) {
   .drawer-gallery {
     height: 256px;
-    padding: 16px 18px 6px;
-
+    padding: 16px 0 6px 18px;
   }
 
+  .drawer-gallery::after {
+    flex-basis: 8px; /* 18px de margen - 10px de gap */
+  }
+}
   
 .drawer-content {
   padding: 18px 20px 26px;
