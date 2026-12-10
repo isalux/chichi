@@ -266,36 +266,43 @@ body, html {
 
 .drawer-gallery {
   display: flex;
-  flex-direction: column;
+  flex-direction: row; /* Lado a lado para deslizar horizontalmente */
   gap: 10px;
-  padding: 52px 14px 4px; /* Espacio arriba para el botón cerrar y respiro visual */
+  padding: 52px 14px 4px; /* Espacio arriba en móvil para el botón cerrar */
   overflow-x: auto;
   scroll-snap-type: x mandatory;
 }
+
 .drawer-gallery img {
   width: 100%;
-  height: 240px;               /* Un poco más de aire vertical (antes ~190-200px) */
+  height: 220px;
   object-fit: cover;
-  object-position: center 25%; /* Prioriza la parte superior sin pegar del todo al borde */
+  object-position: center 25%;
   border-radius: 14px;
+  flex-shrink: 0; /* Imprescindible para que no se encojan y sí permitan scroll horizontal */
   scroll-snap-align: center;
   background: var(--bg-card);
+  cursor: zoom-in;
+  transition: height 0.25s ease;
 }
+
 .drawer-gallery img.full-view {
   height: auto;
   max-height: 400px;
   object-fit: contain;
   cursor: zoom-out;
 }
+
 @media (min-width: 768px) {
   .drawer-gallery {
-    padding: 16px 18px 6px;
+    padding: 54px 18px 6px; /* También con espacio arriba en PC para el botón X */
   }
 
   .drawer-gallery img {
     height: 260px;
   }
 }
+
 .drawer-content {
   padding: 18px 20px 26px;
 }
