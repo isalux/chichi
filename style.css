@@ -423,3 +423,242 @@ body, html {
 .leaflet-control-zoom {
   display: none;
 }
+
+/* Fila superior con marca y botón Lugares */
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.list-toggle-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(18, 24, 36, 0.94);
+  color: #fff;
+  border: 1px solid var(--accent-gold);
+  padding: 10px 15px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.list-toggle-btn svg {
+  width: 17px;
+  height: 17px;
+  color: var(--accent-gold);
+}
+
+.list-toggle-btn.active {
+  background: var(--accent-teal);
+  border-color: var(--accent-teal);
+}
+
+.list-toggle-btn.active svg {
+  color: #fff;
+}
+
+/* Panel desplegable de lista de lugares */
+.list-panel {
+  position: fixed;
+  z-index: 1150;
+  background: rgba(18, 24, 36, 0.97);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+@media (max-width: 767px) {
+  .list-panel {
+    left: 12px;
+    right: 12px;
+    top: 116px;
+    max-height: 66vh;
+    border-radius: 20px;
+  }
+  .list-panel.hidden {
+    opacity: 0;
+    transform: translateY(-14px);
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .list-panel {
+    top: 116px;
+    right: 14px;
+    width: 360px;
+    max-height: calc(100vh - 220px);
+    border-radius: 20px;
+  }
+  .list-panel.hidden {
+    opacity: 0;
+    transform: translateX(115%);
+    pointer-events: none;
+  }
+}
+
+.list-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.list-panel-header h2 {
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+.list-panel-header p {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.icon-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.list-items {
+  padding: 10px 12px 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.list-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 10px 12px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-main);
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.list-card:hover,
+.list-card.active {
+  border-color: var(--accent-gold);
+}
+
+.list-card:active {
+  transform: scale(0.98);
+}
+
+.list-card-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg-dark);
+  border: 2px solid var(--accent-gold);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.list-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.list-card-info h3 {
+  font-size: 0.9rem;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-card-info p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-card-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.distance-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  background: rgba(230, 189, 85, 0.12);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* Botones Anterior / Siguiente dentro de la ficha */
+.drawer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav-sequence {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.seq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.seq-btn:hover {
+  border-color: var(--accent-gold);
+  color: #fff;
+}
+
+.seq-btn svg {
+  width: 16px;
+  height: 16px;
+}
