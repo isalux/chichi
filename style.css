@@ -280,6 +280,13 @@ body, html {
   -webkit-overflow-scrolling: touch;
 }
 
+/* Compensa el gap de 10px en móvil para lograr 14px reales al final de la última foto */
+.drawer-gallery::after {
+  content: "";
+  flex: 0 0 4px;
+  height: 1px;
+}
+
 .drawer-gallery img {
   height: 100%;
   width: auto;
@@ -304,6 +311,11 @@ body, html {
   .drawer-gallery {
     height: 256px;
     padding: 16px 18px 6px;
+  }
+
+  /* Sin espaciador extra en PC para mantener el comportamiento actual */
+  .drawer-gallery::after {
+    content: none;
   }
 }
 
