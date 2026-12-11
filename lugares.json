@@ -9,9 +9,9 @@
    "lat": 14.942314082508487,
     "lng": -91.11124752997614,
     "horario": "07:00 – 18:00 hrs",
-    "imperdible": "Sus 18 gradas ceremoniales con incienso y copal",
+    "imperdible": "Sus 18 gradas ceremoniales representan los 18 meses de 20 días del calendario maya",
     "descripcion": "Construida alrededor de 1540 sobre un antiguo altar maya, es el epicentro del sincretismo religioso de Chichicastenango. En sus escalinatas exteriores los guías espirituales (Ajq'ijab') realizan ceremonias con pom y copal, mientras en el interior las cofradías mantienen encendidas cientos de velas.",
-    "consejo": "Por respeto a la tradición local, evita tomar fotografías dentro del templo y sube por los costados laterales de las gradas principales.",
+    "consejo": "Por respeto a la tradición local, pide permiso para tomar fotografías a los sacerdotes mayas y evita tomar fotografías dentro del templo en caso de Celebración Eucarística.",
     "fotos": [
       "img/iglesia1.jpg",
       "img/iglesia2.JPG",
@@ -48,7 +48,7 @@
     "horario": "08:00 – 17:00 hrs",
     "imperdible": "Arquitectura cívica y actividades culturales",
     "descripcion": "Espacio dedicado a las expresiones artísticas, presentaciones de marimba, danzas tradicionales y eventos comunitarios de Santo Tomás Chichicastenango, ubicado a pocos pasos del conjunto histórico central.",
-    "consejo": "Pregunta en recepción si hay ensayos de marimba o exposiciones locales durante tu visita.",
+    "consejo": "Procura llegar un día antes del día de mercado para apreciar bien su arquitectura.",
     "fotos": [
       "img/teatro1.jpg",
       "img/teatro2.jpg"
@@ -65,8 +65,8 @@
     "lng": -91.11186906470182,
     "horario": "Jueves y Domingos (07:00 – 16:00)",
     "imperdible": "Textiles bordados, máscaras de baile y gastronomía típica",
-    "descripcion": "Uno de los mercados indígenas más grandes y vibrantes de Mesoamérica. Comerciantes de toda la región llegan los jueves y domingos para ofrecer huipiles tejidos a mano, máscaras ceremoniales de madera, cerámica, flores y comida tradicional.",
-    "consejo": "Lleva efectivo en billetes pequeños (Quetzales) y disfruta del comercio con respeto valorando el trabajo artesanal.",
+    "descripcion": "Uno de los mercados más grandes y vibrantes de Mesoamérica con raíces comerciales prehispánicas de la cultura maya k'iche'. Comerciantes de toda la región llegan los jueves y domingos para ofrecer güipiles tejidos a mano, máscaras ceremoniales de madera, cerámica, flores y comida tradicional.",
+    "consejo": "Disfruta del comercio con respeto valorando el trabajo artesanal.",
     "fotos": [
       "img/mercado1.jpg",
       "img/mercado2.jpg",
@@ -128,5 +128,22 @@
       "img/cementerio2.jpg",
       "img/cementerio3.jpg"
     ]
-  }
+  },
+  {
+  "id": "plaza-baktun",
+  "nombre": "Plaza Baktun",
+  "categoria": "Espacio público / Cultura",
+  "coordenadas": {
+    "lat": 14.943253356316651,
+    "lng": -91.11702312457547
+  },
+  "horario": "Abierto todos los días",
+  "descripcion": "Conmemora el cierre de un ciclo en el calendario maya y simboliza el inicio de uno nuevo. Lugar sagrado donde se llevan a cabo ceremonias mayas, ofrendas, oraciones, etc. En este lugar se encuentran ubicadas cuatro estelas en la misma dirección de los cuatro puntos cardinales, está rodeada de estructuras con figuras de distintos seres míticos y religiosos de la cultura maya ancestral y simboliza el sol y el cuello del güipil tradicional de la mujer de Chichicastenango.",
+  "recomendacion": "Conviene visitarla durante el día o a media tarde para apreciar el lugar con buena luz.",
+  "imagenes": [
+      "img/baktun1.jpg",
+      "img/baktun2.jpg",
+      "img/baktun3.jpg"
+  ]
+}
 ]
