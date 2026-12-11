@@ -131,6 +131,7 @@
   },
   {
   "id": "plaza-baktun",
+  "numero": 8,
   "nombre": "Plaza Baktun",
   "categoria": "sagrado",
   "categoriaNombre": "Sitio Sagrado",
@@ -140,7 +141,7 @@
   "horario": "Abierto todos los días",
   "descripcion": "Conmemora el cierre de un ciclo en el calendario maya y simboliza el inicio de uno nuevo. Lugar sagrado donde se llevan a cabo ceremonias mayas, ofrendas, oraciones, etc. En este lugar se encuentran ubicadas cuatro estelas en la misma dirección de los cuatro puntos cardinales, está rodeada de estructuras con figuras de distintos seres míticos y religiosos de la cultura maya ancestral y simboliza el sol y el cuello del güipil tradicional de la mujer de Chichicastenango.",
   "recomendacion": "Conviene visitarla durante el día o a media tarde para apreciar el lugar con buena luz.",
-  "imagenes": [
+  "fotos": [
       "img/baktun1.jpg",
       "img/baktun2.jpg",
       "img/baktun3.jpg"
