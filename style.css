@@ -296,7 +296,7 @@ body, html {
   border-radius: 14px;
   scroll-snap-align: center;
   background: var(--bg-card);
-  cursor: grab;
+  cursor: default;
 }
 
 .drawer-gallery img.full-view {
