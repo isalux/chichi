@@ -47,14 +47,20 @@ body, html {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   background: rgba(18, 24, 36, 0.92);
   backdrop-filter: blur(10px);
-  padding: 10px 16px;
+  padding: 8px 12px;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-lg);
-  width: fit-content;
+  min-width: 0; /* Permite que se adapte sin empujar los botones */
+  flex: 1 1 auto;
+  max-width: fit-content;
+}
+
+.brand > div:last-child {
+  min-width: 0;
 }
 
 .brand-badge {
@@ -68,15 +74,21 @@ body, html {
 }
 
 .brand h1 {
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: #fff;
-  line-height: 1.1;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .brand p {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .filters {
@@ -467,7 +479,8 @@ body, html {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+  width: 100%;
 }
 
 .list-toggle-btn {
@@ -521,7 +534,7 @@ body, html {
   .list-panel {
     left: 12px;
     right: 12px;
-    top: 116px;
+    top: 152px;
     max-height: 66vh;
     border-radius: 20px;
   }
@@ -704,7 +717,8 @@ body, html {
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0; /* Evita que los botones se aplasten o se corten */
 }
 
 .lang-select-wrapper {
@@ -764,4 +778,31 @@ body, html {
   border-right: 4px solid transparent;
   border-top: 4px solid #9aa5b8;
   pointer-events: none;
+}
+/* Ajuste fino para pantallas de teléfono */
+@media (max-width: 480px) {
+  .top-row {
+    flex-wrap: wrap; /* Si falta espacio, baja los botones ordenadamente en segunda línea */
+  }
+
+  .brand {
+    width: 100%;
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+
+  .top-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .list-toggle-btn {
+    padding: 8px 13px;
+    font-size: 0.8rem;
+  }
+
+  .lang-select-wrapper {
+    height: 36px;
+    padding: 0 8px;
+  }
 }
