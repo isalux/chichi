@@ -106,6 +106,7 @@ const map = L.map('map', {
 const streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   minZoom: 13,
+  maxNativeZoom: 18,
   maxZoom: 19
 }).addTo(map);
 
@@ -113,7 +114,8 @@ const streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
   attribution: 'Tiles &copy; Esri',
   minZoom: 13,
-  maxZoom: 18
+  maxNativeZoom: 18,
+  maxZoom: 19
 });
 
 
