@@ -58,9 +58,38 @@
       "img/calvario2.jpg"
     ]
   },
+
+
+{
+    "id": "museo-regional",
+    "numero": 3,
+    "nombre": "Museo Regional de Chichicastenango",
+    "categoria": "patrimonio",
+    "categoriaTexto": "Patrimonio e Historia",
+    "lat": 14.942339,
+    "lng": -91.111939,
+    "horario": "Lunes a sábado: 8:00 a. m. – 12:00 p. m. y 2:00 p. m. – 5:00 p. m.",
+    "imperdible": "Colección de piezas arqueológicas prehispánicas, jades y cerámica maya la mayoría, donada por el padre Ildefonso Rossbach.",
+    "descripcion": "Ubicado a un costado de la plaza principal, este museo resguarda una valiosa muestra de arte prehispánico y etnográfico de la región K'iche', incluyendo puntas de obsidiana, figurillas de barro, jades y trajes ceremoniales históricos.",
+    "consejo": "Es una parada breve e ideal para complementar el recorrido central de Chichicastenango y comprender el contexto arqueológico de la zona antes o después de recorrer el mercado.",
+   "translations": {
+      "en": {
+        "nombre": "Chichicastenango Regional Museum",
+        "categoriaTexto": "Heritage & History",
+        "horario": "Monday to Saturday: 8:00 AM – 12:00 PM & 2:00 PM – 5:00 PM",
+        "imperdible": "Collection of pre-Hispanic archaeological artifacts, jade pieces, and mostly Maya ceramics donated by Father Ildefonso Rossbach.",
+        "descripcion": "Located right next to the main plaza, this museum preserves a valuable collection of pre-Hispanic and ethnographic art from the K'iche' region, including obsidian blades, clay figurines, jade, and traditional ceremonial attire.",
+        "consejo": "A brief, ideal stop to complement a walk through central Chichicastenango and understand the archaeological context of the area before or after exploring the market."
+         }
+    },
+    "fotos": [
+      "img/museo-regional-1.jpg"
+    ]
+ },
+  
   {
     "id": "teatro-municipal",
-    "numero": 3,
+    "numero": 4,
     "nombre": "Teatro Municipal",
     "categoria": "cultura",
     "categoriaNombre": "Cultura y Mercado",
@@ -89,7 +118,7 @@
   },
   {
     "id": "mercado-municipal",
-    "numero": 4,
+    "numero": 5,
     "nombre": "Mercado Municipal y Plaza",
     "categoria": "cultura",
     "categoriaNombre": "Cultura y Mercado",
@@ -119,7 +148,7 @@
   },
   {
     "id": "arco-gucumatz",
-    "numero": 5,
+    "numero": 6,
     "nombre": "Arco de Gucumatz",
     "categoria": "patrimonio",
     "categoriaNombre": "Patrimonio e Historia",
@@ -148,7 +177,7 @@
   },
   {
     "id": "cerro-pascual-abaj",
-    "numero": 6,
+    "numero": 7,
     "nombre": "Cerro Pascual Abaj",
     "categoria": "sagrado",
     "categoriaNombre": "Sitio Sagrado",
@@ -178,7 +207,7 @@
   },
   {
     "id": "cementerio-general",
-    "numero": 7,
+    "numero": 8,
     "nombre": "Cementerio General",
     "categoria": "patrimonio",
     "categoriaNombre": "Patrimonio e Historia",
@@ -208,7 +237,7 @@
   },
   {
     "id": "plaza-baktun",
-    "numero": 8,
+    "numero": 9,
     "nombre": "Plaza Baktun",
     "categoria": "sagrado",
     "categoriaNombre": "Sitio Sagrado",
