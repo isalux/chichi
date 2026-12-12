@@ -700,3 +700,67 @@ body, html {
   width: 16px;
   height: 16px;
 }
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang-select-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(18, 24, 36, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 0 10px;
+  height: 38px;
+  color: #e0e0e0;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.lang-select-wrapper:hover,
+.lang-select-wrapper:focus-within {
+  border-color: #e6bd55;
+}
+
+.lang-select-wrapper svg {
+  width: 15px;
+  height: 15px;
+  color: #e6bd55;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.lang-select-wrapper select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  color: #e0e0e0;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0 14px 0 6px;
+  height: 100%;
+  cursor: pointer;
+  outline: none;
+}
+
+.lang-select-wrapper select option {
+  background: #121824;
+  color: #e0e0e0;
+}
+
+/* Flecha sutil personalizada */
+.lang-select-wrapper::after {
+  content: "";
+  position: absolute;
+  right: 11px;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid #9aa5b8;
+  pointer-events: none;
+}
