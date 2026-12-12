@@ -116,16 +116,6 @@ const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/
   maxZoom: 18
 });
 
-// Capa de etiquetas/referencia sobre satélite
-const labelsLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
-  attribution: 'Tiles &copy; Esri',
-  minZoom: 13,
-  maxZoom: 18
-});
-
-
-// Grupo híbrido: foto satelital + etiquetas encima
-const hybridLayer = L.layerGroup([satelliteLayer, labelsLayer]);
 
 let isSatellite = false;
 let lugaresData = [];
@@ -412,10 +402,10 @@ btnLayer.addEventListener('click', () => {
   isSatellite = !isSatellite;
   if (isSatellite) {
     map.removeLayer(streetLayer);
-    hybridLayer.addTo(map);
+    satelliteLayer.addTo(map);
     layerLabel.textContent = t('layerStreets');
   } else {
-    map.removeLayer(hybridLayer);
+    map.removeLayer(satelliteLayer);
     streetLayer.addTo(map);
     layerLabel.textContent = t('layerSatellite');
   }
