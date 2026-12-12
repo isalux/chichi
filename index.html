@@ -14,29 +14,42 @@
 <body>
 
   <!-- Barra superior flotante -->
+  <!-- Barra superior flotante -->
   <header class="top-bar">
     <div class="top-row">
       <div class="brand">
         <div class="brand-badge">CHICHI</div>
         <div>
-          <h1>Guía de Chichicastenango</h1>
-          <p>Mapa Turístico Interactivo</p>
+          <h1 data-i18n="appTitle">Guía de Chichicastenango</h1>
+          <p data-i18n="appSubtitle">Mapa Turístico Interactivo</p>
         </div>
       </div>
 
-      <!-- Botón para abrir/cerrar la lista de lugares -->
-      <button id="btn-list" class="list-toggle-btn" aria-expanded="false" aria-controls="places-list-panel">
-        <i data-lucide="list"></i>
-        <span>Lugares</span>
-      </button>
+      <div class="top-actions">
+        <!-- Selector desplegable de idioma escalable -->
+        <div class="lang-select-wrapper" title="Idioma / Language">
+          <i data-lucide="globe"></i>
+          <select id="lang-select" aria-label="Idioma">
+            <option value="es">ES</option>
+            <option value="en">EN</option>
+            <!-- Listo para sumar: <option value="fr">FR</option> -->
+          </select>
+        </div>
+
+        <!-- Botón para abrir/cerrar la lista de lugares -->
+        <button id="btn-list" class="list-toggle-btn" aria-expanded="false" aria-controls="places-list-panel">
+          <i data-lucide="list"></i>
+          <span data-i18n="btnPlaces">Lugares</span>
+        </button>
+      </div>
     </div>
 
     <!-- Filtros por categoría -->
     <nav class="filters" id="category-filters" aria-label="Filtrar lugares">
-      <button class="filter-pill active" data-category="todos">Todos (8)</button>
-      <button class="filter-pill" data-category="patrimonio">Patrimonio</button>
-      <button class="filter-pill" data-category="cultura">Cultura y Mercado</button>
-      <button class="filter-pill" data-category="sagrado">Sitio Sagrado</button>
+      <button class="filter-pill active" data-category="todos" data-i18n="filterAll">Todos (8)</button>
+      <button class="filter-pill" data-category="patrimonio" data-i18n="filterHeritage">Patrimonio</button>
+      <button class="filter-pill" data-category="cultura" data-i18n="filterCulture">Cultura y Mercado</button>
+      <button class="filter-pill" data-category="sagrado" data-i18n="filterSacred">Sitio Sagrado</button>
     </nav>
   </header>
 
