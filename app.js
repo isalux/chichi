@@ -115,6 +115,15 @@ const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/
   minZoom: 13,
   maxZoom: 18
 });
+
+// Capa de etiquetas/referencia sobre satélite
+const labelsLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Tiles &copy; Esri',
+  minZoom: 13,
+  maxZoom: 18
+});
+
+
 // Grupo híbrido: foto satelital + etiquetas encima
 const hybridLayer = L.layerGroup([satelliteLayer, labelsLayer]);
 
