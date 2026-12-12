@@ -765,3 +765,34 @@ body, html {
   border-top: 4px solid #9aa5b8;
   pointer-events: none;
 }
+/* En móvil: apilar Idioma encima de Lugares a la derecha */
+@media (max-width: 600px) {
+  .top-row {
+    align-items: flex-start;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .brand h1 {
+    font-size: 0.85rem;
+  }
+
+  .top-actions {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .lang-select-wrapper {
+    height: 32px;
+    padding: 0 8px;
+  }
+
+  .list-toggle-btn {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+}
