@@ -338,7 +338,7 @@ function openPlaceDrawer(rawLugar, shouldFly = true) {
   renderPlacesList(currentFilteredPlaces);
 
   if (shouldFly) {
-    map.flyTo([lugar.lat, lugar.lng], 17, { duration: 0.7 });
+    map.flyTo([lugar.lat, lugar.lng], 18, { duration: 0.7 });
   }
 
   document.getElementById('drawer-category').textContent = lugar.categoriaNombre;
