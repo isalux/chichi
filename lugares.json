@@ -65,7 +65,7 @@
     "numero": 3,
     "nombre": "Museo Regional de Chichicastenango",
     "categoria": "patrimonio",
-    "categoriaTexto": "Patrimonio e Historia",
+    "categoriaNombre": "Patrimonio e Historia",
     "lat": 14.942339,
     "lng": -91.111939,
     "horario": "Lunes a sábado: 8:00 a. m. – 12:00 p. m. y 2:00 p. m. – 5:00 p. m.",
@@ -83,7 +83,11 @@
          }
     },
     "fotos": [
-      "img/museo-regional-1.jpg"
+      "img/museo1.jpg",
+      "img/museo2.JPG",
+      "img/museo3.jpg",
+      "img/museo4.jpg",
+      "img/museo5.jpg"
     ]
  },
   
