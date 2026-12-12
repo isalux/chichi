@@ -5,6 +5,94 @@ lucide.createIcons();
 const CHICHI_CENTER = [14.9426, -91.1116];
 const DEFAULT_ZOOM = 16;
 
+// Diccionario de traducciones de la interfaz (escalable para futuros idiomas)
+const UI_TRANSLATIONS = {
+  es: {
+    pageTitle: 'Guía Turística Interactiva | Santo Tomás Chichicastenango',
+    appTitle: 'Guía de Chichicastenango',
+    appSubtitle: 'Mapa Turístico Interactivo',
+    btnPlaces: 'Lugares',
+    filterAll: 'Todos (8)',
+    filterHeritage: 'Patrimonio',
+    filterCulture: 'Cultura y Mercado',
+    filterSacred: 'Sitio Sagrado',
+    listTitle: 'Sitios Destacados',
+    listSubtitle: 'Toca un lugar para ubicarlo en el mapa',
+    layerSatellite: 'Satélite',
+    layerStreets: 'Calles',
+    gpsDefault: 'Mi ubicación',
+    gpsLocating: 'Ubicando...',
+    gpsActive: 'GPS Activo',
+    gpsYouAreHere: 'Estás aquí',
+    labelHours: 'Horario sugerido',
+    labelHighlight: 'Imperdible',
+    btnDirections: 'Cómo llegar (Google Maps)',
+    btnPrev: 'Anterior',
+    btnNext: 'Siguiente',
+    toastLoadError: 'No se pudieron cargar los puntos turísticos.',
+    toastGpsOff: 'Ubicación GPS desactivada (modo exploración)',
+    toastGpsUnsupported: 'Tu navegador no soporta geolocalización.',
+    toastGpsSearching: 'Buscando tu señal GPS...',
+    toastGpsFound: 'Ubicación encontrada',
+    toastGpsError: 'No se pudo obtener ubicación. Revisa los permisos.'
+  },
+  en: {
+    pageTitle: 'Interactive Tourist Guide | Santo Tomás Chichicastenango',
+    appTitle: 'Chichicastenango Guide',
+    appSubtitle: 'Interactive Tourist Map',
+    btnPlaces: 'Places',
+    filterAll: 'All (8)',
+    filterHeritage: 'Heritage',
+    filterCulture: 'Culture & Market',
+    filterSacred: 'Sacred Site',
+    listTitle: 'Featured Sites',
+    listSubtitle: 'Tap a place to locate it on the map',
+    layerSatellite: 'Satellite',
+    layerStreets: 'Streets',
+    gpsDefault: 'My location',
+    gpsLocating: 'Locating...',
+    gpsActive: 'GPS Active',
+    gpsYouAreHere: 'You are here',
+    labelHours: 'Suggested hours',
+    labelHighlight: 'Must-see',
+    btnDirections: 'Get directions (Google Maps)',
+    btnPrev: 'Previous',
+    btnNext: 'Next',
+    toastLoadError: 'Could not load tourist sites.',
+    toastGpsOff: 'GPS location disabled (explore mode)',
+    toastGpsUnsupported: 'Your browser does not support geolocation.',
+    toastGpsSearching: 'Searching for your GPS signal...',
+    toastGpsFound: 'Location found',
+    toastGpsError: 'Could not get location. Check permissions.'
+  }
+};
+
+// Detectar idioma guardado o idioma del navegador
+const STORAGE_LANG_KEY = 'chichi_guide_lang';
+function getInitialLang() {
+  const saved = localStorage.getItem(STORAGE_LANG_KEY);
+  if (saved && UI_TRANSLATIONS[saved]) return saved;
+  const browserLang = (navigator.language || 'es').slice(0, 2).toLowerCase();
+  return UI_TRANSLATIONS[browserLang] ? browserLang : 'es';
+}
+
+let currentLang = getInitialLang();
+
+function t(key) {
+  return (UI_TRANSLATIONS[currentLang] && UI_TRANSLATIONS[currentLang][key]) || UI_TRANSLATIONS.es[key] || '';
+}
+
+// Obtener datos del lugar en el idioma activo (con respaldo automático en español)
+function getLocalizedPlace(lugar) {
+  if (currentLang === 'es' || !lugar.translations || !lugar.translations[currentLang]) {
+    return lugar;
+  }
+  return {
+    ...lugar,
+    ...lugar.translations[currentLang]
+  };
+}
+
 // 1. Inicializar mapa en modo exploración libre
 const map = L.map('map', {
   center: CHICHI_CENTER,
@@ -41,6 +129,7 @@ let userMarker = null;
 let userCoords = null;
 
 // Elementos del DOM
+const langSelect = document.getElementById('lang-select');
 const drawer = document.getElementById('place-drawer');
 const closeDrawerBtn = document.getElementById('close-drawer');
 const listPanel = document.getElementById('places-list-panel');
@@ -48,12 +137,58 @@ const btnList = document.getElementById('btn-list');
 const closeListBtn = document.getElementById('close-list');
 const listItemsContainer = document.getElementById('places-list-items');
 const btnLayer = document.getElementById('btn-layer');
+const layerLabel = document.getElementById('layer-label');
 const btnCenter = document.getElementById('btn-center');
 const btnGps = document.getElementById('btn-gps');
 const gpsLabel = document.getElementById('gps-label');
 const toastEl = document.getElementById('toast');
 const btnPrevPlace = document.getElementById('btn-prev-place');
 const btnNextPlace = document.getElementById('btn-next-place');
+
+// Aplicar idioma a toda la interfaz y re-renderizar elementos activos
+function setLanguage(lang) {
+  if (!UI_TRANSLATIONS[lang]) return;
+  currentLang = lang;
+  localStorage.setItem(STORAGE_LANG_KEY, lang);
+  document.documentElement.lang = lang;
+  document.title = t('pageTitle');
+
+  if (langSelect) {
+    langSelect.value = lang;
+  }
+
+  // Traducir todos los elementos estáticos con data-i18n
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const translated = t(key);
+    if (translated) el.textContent = translated;
+  });
+
+  // Actualizar etiquetas dinámicas de controles
+  layerLabel.textContent = isSatellite ? t('layerStreets') : t('layerSatellite');
+  if (gpsWatchId !== null) {
+    gpsLabel.textContent = userCoords ? t('gpsActive') : t('gpsLocating');
+    if (userMarker) userMarker.setPopupContent(t('gpsYouAreHere'));
+  } else {
+    gpsLabel.textContent = t('gpsDefault');
+  }
+
+  // Re-renderizar lista y ficha abierta si corresponde
+  if (currentFilteredPlaces.length) {
+    renderPlacesList(currentFilteredPlaces);
+  }
+  if (activeMarkerId && !drawer.classList.contains('hidden')) {
+    const activePlace = lugaresData.find(p => p.id === activeMarkerId);
+    if (activePlace) openPlaceDrawer(activePlace, false);
+  }
+}
+
+if (langSelect) {
+  langSelect.value = currentLang;
+  langSelect.addEventListener('change', (e) => {
+    setLanguage(e.target.value);
+  });
+}
 
 function showToast(message) {
   toastEl.textContent = message;
@@ -89,7 +224,7 @@ async function loadPlaces() {
     applyFilter('todos');
   } catch (error) {
     console.error('Error cargando lugares.json:', error);
-    showToast('No se pudieron cargar los puntos turísticos.');
+    showToast(t('toastLoadError'));
   }
 }
 
@@ -130,7 +265,8 @@ function renderMarkers(places) {
 function renderPlacesList(places) {
   listItemsContainer.innerHTML = '';
 
-  places.forEach(lugar => {
+  places.forEach(rawLugar => {
+    const lugar = getLocalizedPlace(rawLugar);
     const card = document.createElement('button');
     card.type = 'button';
     card.className = `list-card ${activeMarkerId === lugar.id ? 'active' : ''}`;
@@ -153,7 +289,7 @@ function renderPlacesList(places) {
 
     card.addEventListener('click', () => {
       toggleListPanel(false);
-      openPlaceDrawer(lugar);
+      openPlaceDrawer(rawLugar);
     });
 
     listItemsContainer.appendChild(card);
@@ -168,7 +304,6 @@ function toggleListPanel(forceState) {
   const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
 
   if (shouldOpen) {
-    // Si la ficha de detalle estaba abierta en móvil, la cerramos para no encimar paneles
     drawer.classList.add('hidden');
     listPanel.classList.remove('hidden');
     listPanel.setAttribute('aria-hidden', 'false');
@@ -186,7 +321,9 @@ btnList.addEventListener('click', () => toggleListPanel());
 closeListBtn.addEventListener('click', () => toggleListPanel(false));
 
 // 4. Abrir ficha con fotos e información del lugar
-function openPlaceDrawer(lugar) {
+function openPlaceDrawer(rawLugar, shouldFly = true) {
+  const lugar = getLocalizedPlace(rawLugar);
+
   if (activeMarkerId) {
     const prevPin = document.getElementById(`pin-${activeMarkerId}`);
     if (prevPin) prevPin.classList.remove('selected');
@@ -197,7 +334,9 @@ function openPlaceDrawer(lugar) {
 
   renderPlacesList(currentFilteredPlaces);
 
-  map.flyTo([lugar.lat, lugar.lng], 17, { duration: 0.7 });
+  if (shouldFly) {
+    map.flyTo([lugar.lat, lugar.lng], 17, { duration: 0.7 });
+  }
 
   document.getElementById('drawer-category').textContent = lugar.categoriaNombre;
   document.getElementById('drawer-title').textContent = `${lugar.numero}. ${lugar.nombre}`;
@@ -205,17 +344,19 @@ function openPlaceDrawer(lugar) {
   document.getElementById('drawer-hours').textContent = lugar.horario;
   document.getElementById('drawer-highlight').textContent = lugar.imperdible;
   document.getElementById('drawer-description').textContent = lugar.descripcion;
-  document.getElementById('drawer-tip').textContent = lugar.consejo;
+  document.getElementById('drawer-tip').textContent = lugar.consejo || '';
 
-  const gallery = document.getElementById('drawer-gallery');
-  gallery.innerHTML = '';
-  lugar.fotos.forEach(fotoUrl => {
-    const img = document.createElement('img');
-    img.src = fotoUrl;
-    img.alt = lugar.nombre;
-    img.loading = 'lazy';
-    gallery.appendChild(img);
-  });
+  if (shouldFly) {
+    const gallery = document.getElementById('drawer-gallery');
+    gallery.innerHTML = '';
+    lugar.fotos.forEach(fotoUrl => {
+      const img = document.createElement('img');
+      img.src = fotoUrl;
+      img.alt = lugar.nombre;
+      img.loading = 'lazy';
+      gallery.appendChild(img);
+    });
+  }
 
   const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lugar.lat},${lugar.lng}&travelmode=walking`;
   document.getElementById('btn-directions').href = mapsUrl;
@@ -261,11 +402,11 @@ btnLayer.addEventListener('click', () => {
   if (isSatellite) {
     map.removeLayer(streetLayer);
     satelliteLayer.addTo(map);
-    btnLayer.querySelector('span').textContent = 'Calles';
+    layerLabel.textContent = t('layerStreets');
   } else {
     map.removeLayer(satelliteLayer);
     streetLayer.addTo(map);
-    btnLayer.querySelector('span').textContent = 'Satélite';
+    layerLabel.textContent = t('layerSatellite');
   }
 });
 
@@ -285,20 +426,20 @@ btnGps.addEventListener('click', () => {
       userMarker = null;
     }
     btnGps.classList.remove('active');
-    gpsLabel.textContent = 'Mi ubicación';
+    gpsLabel.textContent = t('gpsDefault');
     renderPlacesList(currentFilteredPlaces);
-    showToast('Ubicación GPS desactivada (modo exploración)');
+    showToast(t('toastGpsOff'));
     return;
   }
 
   if (!('geolocation' in navigator)) {
-    showToast('Tu navegador no soporta geolocalización.');
+    showToast(t('toastGpsUnsupported'));
     return;
   }
 
-  showToast('Buscando tu señal GPS...');
+  showToast(t('toastGpsSearching'));
   btnGps.classList.add('active');
-  gpsLabel.textContent = 'Ubicando...';
+  gpsLabel.textContent = t('gpsLocating');
 
   let firstFix = true;
 
@@ -315,28 +456,30 @@ btnGps.addEventListener('click', () => {
           iconAnchor: [9, 9]
         });
         userMarker = L.marker(userCoords, { icon: userIcon }).addTo(map);
-        userMarker.bindPopup('Estás aquí');
+        userMarker.bindPopup(t('gpsYouAreHere'));
       } else {
         userMarker.setLatLng(userCoords);
       }
 
-      gpsLabel.textContent = 'GPS Activo';
+      gpsLabel.textContent = t('gpsActive');
       renderPlacesList(currentFilteredPlaces);
 
       if (firstFix) {
         map.flyTo(userCoords, 17);
-        showToast('Ubicación encontrada');
+        showToast(t('toastGpsFound'));
         firstFix = false;
       }
     },
     () => {
       btnGps.classList.remove('active');
-      gpsLabel.textContent = 'Mi ubicación';
+      gpsLabel.textContent = t('gpsDefault');
       gpsWatchId = null;
-      showToast('No se pudo obtener ubicación. Revisa los permisos.');
+      showToast(t('toastGpsError'));
     },
     { enableHighAccuracy: true, maximumAge: 10000, timeout: 10000 }
   );
 });
 
+// Inicializar idioma antes de cargar lugares
+setLanguage(currentLang);
 loadPlaces();
