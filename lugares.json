@@ -6,12 +6,23 @@
     "categoria": "patrimonio",
     "categoriaNombre": "Patrimonio e Historia",
     "subtitulo": "Frente a la Plaza Central, 5a. Avenida",
-   "lat": 14.942314082508487,
+    "lat": 14.942314082508487,
     "lng": -91.11124752997614,
     "horario": "07:00 – 18:00 hrs",
     "imperdible": "Sus 18 gradas ceremoniales representan los 18 meses de 20 días del calendario maya",
     "descripcion": "Construida alrededor de 1540 sobre un antiguo altar maya, es el epicentro del sincretismo religioso de Chichicastenango. En sus escalinatas exteriores los guías espirituales (Ajq'ijab') realizan ceremonias con pom y copal, mientras en el interior las cofradías mantienen encendidas cientos de velas.",
     "consejo": "Por respeto a la tradición local, pide permiso para tomar fotografías a los sacerdotes mayas y evita tomar fotografías dentro del templo en caso de Celebración Eucarística.",
+    "translations": {
+      "en": {
+        "nombre": "Church of Santo Tomás",
+        "categoriaNombre": "Heritage & History",
+        "subtitulo": "Facing the Central Plaza, 5th Avenue",
+        "horario": "07:00 AM – 06:00 PM",
+        "imperdible": "Its 18 ceremonial steps represent the 18 months of 20 days in the Mayan calendar",
+        "descripcion": "Built around 1540 atop an ancient Mayan altar, it is the epicenter of Chichicastenango's religious syncretism. On its exterior steps, Mayan spiritual guides (Ajq'ijab') perform ceremonies with pom and copal incense, while inside, brotherhoods keep hundreds of candles burning.",
+        "consejo": "Out of respect for local tradition, ask permission before photographing Mayan priests and avoid taking photos inside the temple during Mass."
+      }
+    },
     "fotos": [
       "img/iglesia1.jpg",
       "img/iglesia2.JPG",
@@ -31,6 +42,17 @@
     "imperdible": "Vista panorámica del mercado desde sus gradas",
     "descripcion": "Situada justo frente a la Iglesia de Santo Tomás al otro lado de la plaza, esta capilla blanca de arquitectura colonial ofrece uno de los mejores miradores elevados para observar el movimiento de colores y textiles durante los días de plaza.",
     "consejo": "Sube a media mañana (alrededor de las 10:30 hrs) para fotografiar la plaza llena de toldos desde lo alto.",
+    "translations": {
+      "en": {
+        "nombre": "Calvary Chapel (Capilla del Calvario)",
+        "categoriaNombre": "Heritage & History",
+        "subtitulo": "West end of the Central Plaza",
+        "horario": "08:00 AM – 05:00 PM",
+        "imperdible": "Panoramic view of the market from its steps",
+        "descripcion": "Located directly opposite the Church of Santo Tomás across the plaza, this white colonial chapel offers one of the best elevated viewpoints to watch the bustle of colors and textiles during market days.",
+        "consejo": "Climb up mid-morning (around 10:30 AM) to photograph the canopy-filled plaza from above."
+      }
+    },
     "fotos": [
       "img/calvario1.jpg",
       "img/calvario2.jpg"
@@ -43,12 +65,23 @@
     "categoria": "cultura",
     "categoriaNombre": "Cultura y Mercado",
     "subtitulo": "Costado norte del Parque Central",
-   "lat": 14.942566053106095,
+    "lat": 14.942566053106095,
     "lng": -91.11101938422594,
     "horario": "08:00 – 17:00 hrs",
     "imperdible": "Arquitectura cívica y actividades culturales",
     "descripcion": "Espacio dedicado a las expresiones artísticas, presentaciones de marimba, danzas tradicionales y eventos comunitarios de Santo Tomás Chichicastenango, ubicado a pocos pasos del conjunto histórico central.",
     "consejo": "Procura llegar un día antes del día de mercado para apreciar bien su arquitectura.",
+    "translations": {
+      "en": {
+        "nombre": "Municipal Theater",
+        "categoriaNombre": "Culture & Market",
+        "subtitulo": "North side of the Central Park",
+        "horario": "08:00 AM – 05:00 PM",
+        "imperdible": "Civic architecture and cultural events",
+        "descripcion": "A venue dedicated to artistic expressions, marimba performances, traditional dances, and community events in Santo Tomás Chichicastenango, located just steps from the central historic complex.",
+        "consejo": "Try visiting the day before market day to fully appreciate its architecture without stalls in front."
+      }
+    },
     "fotos": [
       "img/teatro1.jpg",
       "img/teatro2.jpg"
@@ -67,6 +100,17 @@
     "imperdible": "Textiles bordados, máscaras de baile y gastronomía típica",
     "descripcion": "Uno de los mercados más grandes y vibrantes de Mesoamérica con raíces comerciales prehispánicas de la cultura maya k'iche'. Comerciantes de toda la región llegan los jueves y domingos para ofrecer güipiles tejidos a mano, máscaras ceremoniales de madera, cerámica, flores y comida tradicional.",
     "consejo": "Disfruta del comercio con respeto valorando el trabajo artesanal.",
+    "translations": {
+      "en": {
+        "nombre": "Municipal Market & Plaza",
+        "categoriaNombre": "Culture & Market",
+        "subtitulo": "Central Plaza and surrounding streets",
+        "horario": "Thursdays & Sundays (07:00 AM – 04:00 PM)",
+        "imperdible": "Embroidered textiles, dance masks, and local cuisine",
+        "descripcion": "One of the largest and most vibrant markets in Mesoamerica, rooted in pre-Hispanic K'iche' Maya trade traditions. Merchants from across the region gather on Thursdays and Sundays to sell handwoven huipiles, ceremonial wooden masks, pottery, flowers, and traditional food.",
+        "consejo": "Enjoy shopping respectfully and value the artisans' handcrafted work."
+      }
+    },
     "fotos": [
       "img/mercado1.jpg",
       "img/mercado2.jpg",
@@ -86,6 +130,17 @@
     "imperdible": "Puente peatonal histórico y fachada emblemática",
     "descripcion": "Emblemático arco que marca el ingreso sur al casco urbano de Chichicastenango. Su nombre honra a la deidad maya K'iche' Q'uq'umatz (Serpiente Emplumada) mencionada en el Popol Vuh, libro sagrado cuya transcripción fue hallada en este municipio.",
     "consejo": "Es un excelente punto de referencia para orientarte al caminar por la 5a. Avenida hacia el centro.",
+    "translations": {
+      "en": {
+        "nombre": "Arch of Gucumatz",
+        "categoriaNombre": "Heritage & History",
+        "subtitulo": "5th Avenue South, entrance toward Los Encuentros",
+        "horario": "Open 24 hours",
+        "imperdible": "Historic pedestrian bridge and iconic facade",
+        "descripcion": "An iconic archway marking the southern entrance to downtown Chichicastenango. Its name honors the K'iche' Mayan deity Q'uq'umatz (Feathered Serpent), mentioned in the Popol Vuh—the sacred Mayan book whose transcription was discovered in this town.",
+        "consejo": "It serves as a great landmark to orient yourself while walking along 5th Avenue toward the town center."
+      }
+    },
     "fotos": [
       "img/arco1.jpg",
       "img/arco2.jpg"
@@ -98,12 +153,23 @@
     "categoria": "sagrado",
     "categoriaNombre": "Sitio Sagrado",
     "subtitulo": "Al suroeste del casco urbano (15-20 min caminando)",
-   "lat": 14.936883298770535,
+    "lat": 14.936883298770535,
     "lng": -91.11461609374699,
     "horario": "07:00 – 16:30 hrs",
     "imperdible": "Altar ancestral maya en la cima del bosque",
     "descripcion": "Santuario sagrado maya situado en la cima de una colina rodeada de pinos. Aquí se encuentra una antigua escultura de piedra donde familias y sacerdotes mayas realizan ceremonias de agradecimiento, peticiones de cosecha y salud con fuego sagrado, flores y copal.",
     "consejo": "Usa calzado cómodo para subir el sendero y mantén silencio respetuoso si encuentras una ceremonia en curso.",
+    "translations": {
+      "en": {
+        "nombre": "Pascual Abaj Hill",
+        "categoriaNombre": "Sacred Site",
+        "subtitulo": "Southwest of town center (15–20 min walk)",
+        "horario": "07:00 AM – 04:30 PM",
+        "imperdible": "Ancestral Mayan altar at the pine-forested hilltop",
+        "descripcion": "A sacred Mayan sanctuary atop a pine-covered hill. It houses an ancient stone sculpture where families and Mayan priests perform ceremonies of gratitude and prayers for harvest and health with sacred fire, flowers, and copal incense.",
+        "consejo": "Wear comfortable shoes for the uphill trail and maintain respectful silence if a ceremony is underway."
+      }
+    },
     "fotos": [
       "img/pascual1.jpg",
       "img/pascual2.jpg",
@@ -123,13 +189,24 @@
     "imperdible": "Panteones coloridos, capillas y arquitectura funeraria tradicional",
     "descripcion": "Conocido por el colorido de sus nichos, mausoleos y cruces pintadas en tonos vivos (como blanco, turquesa, verde, amarillo y rosa), el Cementerio General refleja la visión simbólica y el respeto hacia los ancestros en Chichicastenango.",
     "consejo": "Camina con calma entre los pasillos, mantén un trato respetuoso si hay familias visitando a sus seres queridos y pide permiso antes de retratar de cerca a personas.",
+    "translations": {
+      "en": {
+        "nombre": "General Cemetery",
+        "categoriaNombre": "Heritage & History",
+        "subtitulo": "Western sector of the town center",
+        "horario": "07:00 AM – 05:00 PM",
+        "imperdible": "Colorful tombs, chapels, and traditional funerary architecture",
+        "descripcion": "Known for its brightly painted niches, mausoleums, and crosses in vivid hues (white, turquoise, green, yellow, and pink), the General Cemetery reflects Chichicastenango's symbolic worldview and deep reverence for ancestors.",
+        "consejo": "Walk quietly along the pathways, be respectful if families are visiting loved ones, and ask permission before taking close-up photos of people."
+      }
+    },
     "fotos": [
       "img/cementerio1.jpg",
       "img/cementerio2.jpg",
       "img/cementerio3.jpg"
     ]
   },
-{
+  {
     "id": "plaza-baktun",
     "numero": 8,
     "nombre": "Plaza Baktun",
@@ -142,6 +219,17 @@
     "imperdible": "Cuatro estelas alineadas a los puntos cardinales y simbología del güipil",
     "descripcion": "Conmemora el cierre de un ciclo en el calendario maya y simboliza el inicio de uno nuevo. Lugar sagrado donde se llevan a cabo ceremonias mayas, ofrendas, oraciones, etc. En este lugar se encuentran ubicadas cuatro estelas en la misma dirección de los cuatro puntos cardinales, está rodeada de estructuras con figuras de distintos seres míticos y religiosos de la cultura maya ancestral y simboliza el sol y el cuello del güipil tradicional de la mujer de Chichicastenango.",
     "consejo": "Conviene visitarla durante el día o a media tarde para apreciar el lugar con buena luz y mantener una actitud respetuosa.",
+    "translations": {
+      "en": {
+        "nombre": "Plaza Baktun",
+        "categoriaNombre": "Sacred Site",
+        "subtitulo": "Commemorative space of the Mayan calendar",
+        "horario": "Open daily",
+        "imperdible": "Four stelae aligned to the cardinal points and huipil symbolism",
+        "descripcion": "Commemorates the closing of a cycle in the Mayan calendar and symbolizes the beginning of a new one. It is a sacred site where Mayan ceremonies, offerings, and prayers take place. It features four stelae aligned with the four cardinal directions, surrounded by structures depicting mythical and religious figures of ancestral Mayan culture, symbolizing the sun and the neckline of the traditional Chichicastenango woman's huipil.",
+        "consejo": "Best visited during the day or mid-afternoon to appreciate the site in good lighting while maintaining a respectful attitude."
+      }
+    },
     "fotos": [
       "img/baktun1.jpg",
       "img/baktun2.jpg",
