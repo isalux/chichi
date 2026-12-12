@@ -98,7 +98,7 @@ const map = L.map('map', {
   center: CHICHI_CENTER,
   zoom: DEFAULT_ZOOM,
   minZoom: 13,
-  maxZoom: 18,
+  maxZoom: 19,
   zoomControl: false
 });
 
@@ -106,7 +106,7 @@ const map = L.map('map', {
 const streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   minZoom: 13,
-  maxZoom: 18
+  maxZoom: 19
 }).addTo(map);
 
 // Capa 2: Vista Satelital
