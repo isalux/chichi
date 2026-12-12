@@ -115,6 +115,8 @@ const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/
   minZoom: 13,
   maxZoom: 18
 });
+// Grupo híbrido: foto satelital + etiquetas encima
+const hybridLayer = L.layerGroup([satelliteLayer, labelsLayer]);
 
 let isSatellite = false;
 let lugaresData = [];
@@ -396,15 +398,15 @@ document.querySelectorAll('.filter-pill').forEach(btn => {
   });
 });
 
-// 6. Alternar mapa callejero / satélite
+// 6. Alternar mapa callejero / satélite híbrido
 btnLayer.addEventListener('click', () => {
   isSatellite = !isSatellite;
   if (isSatellite) {
     map.removeLayer(streetLayer);
-    satelliteLayer.addTo(map);
+    hybridLayer.addTo(map);
     layerLabel.textContent = t('layerStreets');
   } else {
-    map.removeLayer(satelliteLayer);
+    map.removeLayer(hybridLayer);
     streetLayer.addTo(map);
     layerLabel.textContent = t('layerSatellite');
   }
