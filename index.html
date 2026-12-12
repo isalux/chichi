@@ -14,7 +14,6 @@
 <body>
 
   <!-- Barra superior flotante -->
-  <!-- Barra superior flotante -->
   <header class="top-bar">
     <div class="top-row">
       <div class="brand">
@@ -57,8 +56,8 @@
   <section id="places-list-panel" class="list-panel hidden" aria-hidden="true">
     <div class="list-panel-header">
       <div>
-        <h2>Sitios Destacados</h2>
-        <p id="list-subtitle">Toca un lugar para ubicarlo en el mapa</p>
+        <h2 data-i18n="listTitle">Sitios Destacados</h2>
+        <p id="list-subtitle" data-i18n="listSubtitle">Toca un lugar para ubicarlo en el mapa</p>
       </div>
       <button id="close-list" class="icon-close-btn" aria-label="Cerrar lista">
         <i data-lucide="x"></i>
@@ -76,7 +75,7 @@
   <div class="map-controls">
     <button id="btn-layer" class="control-btn" title="Cambiar entre mapa callejero y satélite" aria-label="Cambiar capa de mapa">
       <i data-lucide="layers"></i>
-      <span>Satélite</span>
+      <span id="layer-label" data-i18n="layerSatellite">Satélite</span>
     </button>
 
     <button id="btn-center" class="control-btn" title="Centrar en el casco urbano" aria-label="Centrar mapa">
@@ -85,7 +84,7 @@
 
     <button id="btn-gps" class="control-btn gps-btn" title="Activar o desactivar mi ubicación GPS" aria-label="Mi ubicación">
       <i data-lucide="locate"></i>
-      <span id="gps-label">Mi ubicación</span>
+      <span id="gps-label" data-i18n="gpsDefault">Mi ubicación</span>
     </button>
   </div>
 
@@ -109,14 +108,14 @@
         <div class="info-item">
           <i data-lucide="clock"></i>
           <div>
-            <strong>Horario sugerido</strong>
+            <strong data-i18n="labelHours">Horario sugerido</strong>
             <span id="drawer-hours">--</span>
           </div>
         </div>
         <div class="info-item">
           <i data-lucide="sparkles"></i>
           <div>
-            <strong>Imperdible</strong>
+            <strong data-i18n="labelHighlight">Imperdible</strong>
             <span id="drawer-highlight">--</span>
           </div>
         </div>
@@ -132,17 +131,17 @@
       <div class="drawer-actions">
         <a id="btn-directions" href="#" target="_blank" rel="noopener noreferrer" class="primary-action">
           <i data-lucide="navigation"></i>
-          Cómo llegar (Google Maps)
+          <span data-i18n="btnDirections">Cómo llegar (Google Maps)</span>
         </a>
 
         <!-- Navegación secuencial entre lugares -->
         <div class="nav-sequence">
           <button id="btn-prev-place" class="seq-btn" type="button">
             <i data-lucide="chevron-left"></i>
-            Anterior
+            <span data-i18n="btnPrev">Anterior</span>
           </button>
           <button id="btn-next-place" class="seq-btn" type="button">
-            Siguiente
+            <span data-i18n="btnNext">Siguiente</span>
             <i data-lucide="chevron-right"></i>
           </button>
         </div>
