@@ -69,6 +69,7 @@
     "nombre": "Museo Regional de Chichicastenango",
     "categoria": "patrimonio",
     "categoriaNombre": "Patrimonio e Historia",
+    "subtitulo": "Arte prehispánico y tradición maya",
     "lat": 14.942339,
     "lng": -91.111939,
     "horario": "Lunes a sábado: 8:00 a. m. – 12:00 p. m. y 2:00 p. m. – 5:00 p. m.",
@@ -78,7 +79,8 @@
    "translations": {
       "en": {
         "nombre": "Chichicastenango Regional Museum",
-        "categoriaTexto": "Heritage & History",
+        "categoriaNombre": "Heritage & History",
+        "subtitulo": "Pre-Hispanic Art & Maya Tradition",
         "horario": "Monday to Saturday: 8:00 AM – 12:00 PM & 2:00 PM – 5:00 PM",
         "imperdible": "Collection of pre-Hispanic archaeological artifacts, jade pieces, and mostly Maya ceramics donated by Father Ildefonso Rossbach.",
         "descripcion": "Located right next to the main plaza, this museum preserves a valuable collection of pre-Hispanic and ethnographic art from the K'iche' region, including obsidian blades, clay figurines, jade, and traditional ceremonial attire.",
